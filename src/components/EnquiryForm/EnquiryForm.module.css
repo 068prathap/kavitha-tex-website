@@ -1,0 +1,62 @@
+.form {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow-lift);
+}
+
+.form h3 {
+  font-size: 1.25rem;
+}
+
+.hint {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select,
+.field textarea {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--ground);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  width: 100%;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+  border-color: var(--brand);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 78px;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+}
