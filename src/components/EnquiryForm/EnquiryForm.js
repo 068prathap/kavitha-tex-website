@@ -4,10 +4,7 @@ import { WHATSAPP_ICON_PATH, whatsappLink } from '@/lib/constants';
 import btn from '@/styles/button.module.css';
 import styles from './EnquiryForm.module.css';
 
-const BUYER_TYPES = ['Shop / retailer', 'Dealer / wholesaler', 'End customer', 'Other'];
-const PRODUCTS = ['Standard border gamcha', 'Thalapathy border gamcha', 'Both', 'Not sure yet'];
-
-function EnquiryForm() {
+function EnquiryForm({ text, values }) {
   function handleSubmit(e) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -27,37 +24,41 @@ function EnquiryForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <h3>Send an enquiry</h3>
-      <p className={styles.hint}>Fill this in and we&apos;ll open WhatsApp with your message ready to send.</p>
+      <h3>{text.title}</h3>
+      <p className={styles.hint}>{text.hint}</p>
       <div className={styles.field}>
-        <label htmlFor="f-name">Your name</label>
-        <input id="f-name" name="name" type="text" placeholder="Name" autoComplete="name" />
+        <label htmlFor="f-name">{text.name}</label>
+        <input id="f-name" name="name" type="text" placeholder={text.namePlaceholder} autoComplete="name" />
       </div>
       <div className={styles.field}>
-        <label htmlFor="f-type">I am a</label>
+        <label htmlFor="f-type">{text.buyer}</label>
         <select id="f-type" name="buyer">
-          {BUYER_TYPES.map((type) => (
-            <option key={type}>{type}</option>
+          {text.buyerTypes.map((type, index) => (
+            <option key={values.buyer[index]} value={values.buyer[index]}>
+              {type}
+            </option>
           ))}
         </select>
       </div>
       <div className={styles.field}>
-        <label htmlFor="f-product">Interested in</label>
+        <label htmlFor="f-product">{text.product}</label>
         <select id="f-product" name="product">
-          {PRODUCTS.map((product) => (
-            <option key={product}>{product}</option>
+          {text.productTypes.map((product, index) => (
+            <option key={values.product[index]} value={values.product[index]}>
+              {product}
+            </option>
           ))}
         </select>
       </div>
       <div className={styles.field}>
-        <label htmlFor="f-msg">Message (quantity, colours, white or dyed…)</label>
-        <textarea id="f-msg" name="message" placeholder="e.g. 500 pieces, Thalapathy border, white body" />
+        <label htmlFor="f-msg">{text.message}</label>
+        <textarea id="f-msg" name="message" placeholder={text.messagePlaceholder} />
       </div>
       <button type="submit" className={`${btn.btn} ${btn.whatsapp} ${styles.submit}`}>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d={WHATSAPP_ICON_PATH} />
         </svg>
-        Send on WhatsApp
+        {text.submit}
       </button>
     </form>
   );

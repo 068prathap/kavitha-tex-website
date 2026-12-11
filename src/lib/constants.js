@@ -15,3 +15,5 @@ export const WHATSAPP_ICON_PATH =
 export function whatsappLink(text) {
   return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 }
+
+export const SITE_URL = 'https://kavitha-tex-website.vercel.app';

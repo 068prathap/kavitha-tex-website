@@ -1,0 +1,105 @@
+.langMenu {
+  position: relative;
+}
+
+.langMenu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding-inline: 11px 9px;
+  border: 1.5px solid var(--brand);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--brand);
+  font-size: 0.85rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.langMenu summary::-webkit-details-marker {
+  display: none;
+}
+
+.langMenu summary svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+.langMenu summary .langChevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s;
+}
+
+.langMenu[open] .langChevron {
+  transform: rotate(180deg);
+}
+
+.langMenu summary:hover,
+.langMenu[open] summary {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.langMenu summary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.langList {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lift);
+}
+
+.langOption {
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.langOption:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.langOption[aria-current='page'] {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.langOption:lang(ta) {
+  font-family: var(--font-tamil), sans-serif;
+}
+
+.langOption:lang(hi) {
+  font-family: var(--font-devanagari), sans-serif;
+}
+
+.langFull {
+  display: none;
+}
+
+@media (min-width: 520px) {
+  .langShort {
+    display: none;
+  }
+
+  .langFull {
+    display: inline;
+  }
+}

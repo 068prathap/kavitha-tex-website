@@ -26,7 +26,7 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
   height: 66px;
 }
 
@@ -34,6 +34,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: none;
   margin-right: auto;
 }
 
@@ -54,6 +55,7 @@
 }
 
 .brandSub {
+  white-space: nowrap;
   font-family: var(--font-mono), monospace;
   font-size: 0.62rem;
   letter-spacing: 0.18em;
@@ -71,6 +73,7 @@
 }
 
 .links a {
+  white-space: nowrap;
   font-size: 0.93rem;
   color: var(--ink-soft);
   font-weight: 500;
@@ -596,6 +599,10 @@ a.channelValue:hover {
 }
 
 @media (min-width: 520px) {
+  .nav {
+    gap: 20px;
+  }
+
   .headerCta {
     padding: 11px 18px;
   }
@@ -630,10 +637,6 @@ a.channelValue:hover {
 }
 
 @media (min-width: 880px) {
-  .links {
-    display: flex;
-  }
-
   .heroGrid {
     grid-template-columns: 1.15fr 0.85fr;
   }
@@ -648,5 +651,11 @@ a.channelValue:hover {
 
   .contactGrid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1140px) {
+  .links {
+    display: flex;
   }
 }
